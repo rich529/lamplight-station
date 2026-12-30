@@ -280,14 +280,25 @@ html.sideways{--sl:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-bottom,
 :is(.phone.shortView,.phone .piloting) .tray input{min-height:29px}
 :is(.phone.shortView,.phone .piloting) .musicLevel{padding-top:2px}
 /* Above the action keys, leaving the follow camera clear on taller phones. */
-.phone:not(.shortView):not(.narrowView) .piloting .tray{
- right:0;transform:none;--tray-height:calc(var(--game-h) - var(--edge-t) - max(24px,var(--sb)) - 161px)}
+@media(min-height:390px) and (min-width:390px){
+ .phone:not(.narrowView) .piloting .tray{
+  right:0;transform:none;--tray-height:calc(var(--game-h) - var(--edge-t) - max(24px,var(--sb)) - 157px)}
+}
 .phone .piloting #radioTray:not(.showList) .tuner{height:8px}
 .phone.narrowView #actions{--tool:36px;gap:3px}
 .phone.narrowView #brand{gap:4px}
 .phone.narrowView #brand small{letter-spacing:.08em}
 .phone.narrowView #mark{width:25px}
-.phone.narrowView .piloting .tray{max-width:calc(var(--game-w) - 40px);max-height:calc(var(--game-h) - var(--edge-t) - max(24px,var(--sb)) - 158px)}
+.phone.narrowView .piloting .tray{padding-inline:7px}
+.phone.narrowView .piloting #radioTray .transport{gap:0}
+.phone.narrowView .piloting #actions .transport button{min-width:0;padding:0;flex:1}
+.phone.narrowView .piloting #actions #radioPlay{flex:0 0 40px;height:40px}
+.phone.narrowView .piloting .radioName{font-size:9px;letter-spacing:.05em;gap:4px}
+.phone.narrowView .piloting .radioName span{font-size:11px;letter-spacing:0}
+.phone.narrowView .piloting .radioTitle strong{font-size:15px;letter-spacing:0}
+.phone.narrowView .piloting #actions #trackToggle{gap:6px}
+.phone.narrowView .piloting #actions #trackList button{font-size:13px;grid-template-columns:18px 1fr 10px 31px;gap:3px;padding-inline:2px}
+.phone.narrowView .piloting #weatherTray{max-width:calc(var(--game-w) - 40px);max-height:calc(var(--game-h) - var(--edge-t) - max(24px,var(--sb)) - 158px)}
 /* Native modal dialogs live in the browser top layer, outside body transforms. */
 .phone #schedule{width:min(410px,calc(var(--game-w) - var(--sl) - var(--sr) - 18px));
  max-width:none;max-height:calc(var(--game-h) - var(--st) - var(--sb) - 12px);padding:11px}
@@ -374,16 +385,15 @@ html.sideways{--sl:env(safe-area-inset-top,0px);--sr:env(safe-area-inset-bottom,
   <footer>「本站允许无限期停留。」</footer>
  </article>
 </dialog>
-<script src="vendor/three.js"></script>
-<script src="light.js"></script>
-<script src="valley.js"></script>
-<script src="station.js"></script>
-<script src="home.js"></script>
-<script src="journey.js"></script>
-<script src="weather.js"></script>
-<script src="ambience.js"></script>
-<script src="radio-music.js"></script>
-<script src="radio.js"></script>
-<script src="starlight.js"></script>
-<script src="xiaoman.js"></script>
+<script src="vendor/three.js?v=radio-2"></script>
+<script src="light.js?v=radio-2"></script>
+<script src="valley.js?v=radio-2"></script>
+<script src="station.js?v=radio-2"></script>
+<script src="home.js?v=radio-2"></script>
+<script src="journey.js?v=radio-2"></script>
+<script src="weather.js?v=radio-2"></script>
+<script src="ambience.js?v=radio-2"></script>
+<script src="radio.js?v=radio-2"></script>
+<script src="starlight.js?v=radio-2"></script>
+<script src="xiaoman.js?v=radio-2"></script>
 </body></html>

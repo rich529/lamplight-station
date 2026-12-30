@@ -15,7 +15,7 @@
 
 GitHub Pages 从仓库根目录的 index.html 进入。保留所有同级 JS 文件及 vendor 目录的相对位置，站点可在 /lamplight-station/ 子路径运行。未使用后端、远程字体或远程素材。
 
-weather.js、ambience.js、starlight.js 和 xiaoman.js 分别负责天气、环境音、星夜列车和小满交互。留灯电台由 radio.js 和 radio-music.js 提供，后者内嵌五首曲目的 MP3 数据，须在 radio.js 前加载。无需另行上传音频原件或单文件预览版。
+weather.js、ambience.js、starlight.js 和 xiaoman.js 分别负责天气、环境音、星夜列车和小满交互。网页电台由 radio.js 按需加载 music/01.mp3 至 music/05.mp3，部署时请保留 music 目录和相对路径。直接以 file:// 打开目录内的 index.html 时使用本地 radio-music.js。无需上传录音工程或单文件预览版。
 
 light.js 负责天空、光照和几何体。valley.js 负责地形和植物。station.js 搭建站房、站台和轨道。home.js 包含车厢、列车与小满。journey.js 负责镜头、交互和动画。
 

@@ -3,6 +3,42 @@
 // continuously modulated resonators. Discrete sounds have their own envelopes.
 // The radio and ambience have separate faders upstream of one peak limiter.
 let radioOutput;
+// Keep native styling and keyboard input. Map the screen axis to the rotated game axis.
+function bindStationRange(input){
+ if(!gameView.phone||!window.PointerEvent)return;
+ let id=null,rotated;
+ function setValue(e){
+  const r=input.getBoundingClientRect(),p=gameView.point(e);
+  const origin=gameView.point({clientX:r.left,clientY:r.top}).x;
+  const width=rotated?r.height:r.width;
+  if(width<=14)return;
+  const ratio=Math.max(0,Math.min(1,(p.x-origin-7)/(width-14)));
+  input.value=+input.min+ratio*(input.max-input.min);
+  input.dispatchEvent(new Event('input',{bubbles:true}))
+ }
+ function finish(e){
+  if(id===null||e.pointerId!==id)return;
+  e.stopPropagation();
+  if(e.type==='pointerup'&&rotated===gameView.rotated)setValue(e);
+  const old=id;id=null;delete input.dataset.dragging;
+  if(input.hasPointerCapture(old))input.releasePointerCapture(old);
+  input.dispatchEvent(new Event('change',{bubbles:true}))
+ }
+ input.addEventListener('pointerdown',e=>{
+  if(id!==null||e.button!==0)return;
+  e.preventDefault();e.stopPropagation();
+  id=e.pointerId;rotated=gameView.rotated;input.setPointerCapture(id);
+  input.dataset.dragging='1';setValue(e)
+ });
+ input.addEventListener('pointermove',e=>{
+  if(e.pointerId!==id)return;
+  e.stopPropagation();
+  if(rotated!==gameView.rotated)finish(e);else setValue(e)
+ });
+ for(const name of ['pointerup','pointercancel','lostpointercapture'])input.addEventListener(name,finish);
+ // Some Android WebViews also drag the native thumb after pointerdown.
+ input.addEventListener('touchstart',e=>e.preventDefault(),{passive:false})
+}
 ambientFX=(()=>{
  Object.assign(icons,{
   speaker:'<path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 010 8m3-11a10 10 0 010 14"/>',
@@ -73,12 +109,14 @@ ambientFX=(()=>{
  }
  function enable(){
   if(!ctx)try{build()}catch{toast('当前浏览器无法启用环境声音');return}
-  if(ctx.state!=='running')ctx.resume().catch(()=>{started=false;updateLevel()});
-  started=true;updateLevel()
+  const ready=Promise.resolve(ctx.state==='running'?undefined:ctx.resume());
+  ready.catch(()=>{started=false;updateLevel()});
+  started=true;updateLevel();
+  return ready
  }
  radioOutput=()=>{
-  if(!started||ctx?.state!=='running')enable();
-  return ctx&&music?{ctx,music}:null
+  const ready=(!started||ctx?.state!=='running')?enable():Promise.resolve();
+  return ctx&&music&&ready?{ctx,music,ready}:null
  };
  function gesture(e){
   if(speaker.contains(e.target)||e.type==='keydown'&&(e.repeat||e.ctrlKey||e.altKey||e.metaKey))return;
@@ -92,6 +130,7 @@ ambientFX=(()=>{
   if(!muted&&ctx.state!=='running')enable();
   updateLevel()
  };
+ bindStationRange(slider);
  slider.oninput=()=>{
   volume=Number(slider.value)/100;
   if(volume>0)saved=volume;
