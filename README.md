@@ -2,7 +2,7 @@
 
 山谷里的第一盏灯，留给晚归的人。
 
-直接用支持 WebGL 2 的浏览器打开 index.html。无需联网，无需安装或编译。手机横屏可看到更宽的山谷，竖屏也可以操作。
+直接用支持 WebGL 2 的浏览器打开 index.html。无需联网，无需安装或编译。手机竖持时，界面会自动旋转为横向布局。
 
 - 电脑用鼠标左键拖动环视，滚轮缩放，右键或 Shift 加左键拖动平移。
 - 手机用一根手指转动，两根手指捏合缩放或一起移动来平移。
@@ -13,7 +13,9 @@
 
 ## 部署和修改
 
-把这个目录内的文件原样放进 GitHub Pages 的发布目录，让 index.html 位于发布目录根部。保持相对路径不变即可。未使用后端、远程字体或远程素材。
+GitHub Pages 从仓库根目录的 index.html 进入。保留所有同级 JS 文件及 vendor 目录的相对位置，站点可在 /lamplight-station/ 子路径运行。未使用后端、远程字体或远程素材。
+
+weather.js、ambience.js、starlight.js 和 xiaoman.js 分别负责天气、环境音、星夜列车和小满交互。留灯电台由 radio.js 和 radio-music.js 提供，后者内嵌五首曲目的 MP3 数据，须在 radio.js 前加载。无需另行上传音频原件或单文件预览版。
 
 light.js 负责天空、光照和几何体。valley.js 负责地形和植物。station.js 搭建站房、站台和轨道。home.js 包含车厢、列车与小满。journey.js 负责镜头、交互和动画。
 
